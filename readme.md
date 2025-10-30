@@ -1,3 +1,24 @@
+Instructions to Run this repo:
+
+1. Clone this repo
+2. Open this folder location in terminal
+3. `pip install flask opencv-python deepface dlib numpy`
+4. `python app.py`
+5. Open your browser and go to: http://127.0.0.1:5000 (or in the terminal search for (http://127.0.0.1:5000) or something similar)
+6. press ctrl+ click on it or copy it and run it in a browser
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
 👁️ FaceGuard: Real-Time Liveness & Emotion AI
 A sophisticated, real-time security application built with Python and modern AI libraries. FaceGuard verifies user liveness through an interactive challenge-response system and performs continuous emotion analysis.
 
