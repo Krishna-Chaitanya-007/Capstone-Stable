@@ -1,153 +1,113 @@
-Instructions to Run this repo:
+# 🚀 Capstone-Stable: Liveness & Emotion AI
 
-1. Clone this repo
-2. Open this folder location in terminal
-3. `pip install flask opencv-python deepface dlib numpy`
-4. `python app.py`
-5. Open your browser and go to: http://127.0.0.1:5000 (or in the terminal search for (http://127.0.0.1:5000) or something similar)
-6. press ctrl+ click on it or copy it and run it in a browser
+This project uses Python and AI libraries to perform real-time liveness detection and emotion analysis.
 
-----------------------------------------------------------------------------------------------------------------------------------------------------
+This guide provides the complete, step-by-step instructions to get the project running on a new Windows machine using the **Anaconda method**, which is the most reliable way to handle the complex C++ dependencies.
 
+---
 
+### Part 1: Install Prerequisites
 
+1.  **Install Anaconda**
+    * Go to the Anaconda distribution page: `https://www.anaconda.com/download`
+    * Download and run the installer for Python 3.x. You can leave all settings as their default. This will install Python, Conda, and the "Anaconda Prompt."
 
+2.  **Install Git**
+    * Go to the Git website: `https://git-scm.com/downloads/`
+    * Download and run the installer. You can safely accept all default settings.
 
+---
 
+### Part 2: Get the Project Code & Model
 
+1.  **Open Anaconda Prompt**
+    * Go to your Start Menu and search for "**Anaconda Prompt**".
+    * **Important:** Do *not* use the regular `cmd` or PowerShell. You must use the Anaconda Prompt for these steps.
 
+2.  **Clone the Repository**
+    * In the Anaconda Prompt, navigate to where you want to save the project (e.g., your Desktop) and clone the code:
+        ```bash
+        cd Desktop
+        git clone [https://github.com/Krishna-Chaitanya-007/Capstone-Stable.git](https://github.com/Krishna-Chaitanya-007/Capstone-Stable.git)
+        ```
 
+3.  **Enter the Project Folder**
+    * Move into the new folder you just downloaded:
+        ```bash
+        cd Capstone-Stable
+        ```
 
+4.  **Download the Dlib Facial Model**
+    * The project needs a pre-trained model file to work.
+    * **Download Link:** `http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2`
+    * This will download a `.bz2` file. Use a tool like **7-Zip** or **WinRAR** to **unzip it**.
+    * After unzipping, you will have a file named `shape_predictor_68_face_landmarks.dat`.
+    * Move this `.dat` file directly into the `Capstone-Stable` folder, right next to `app.py`.
 
-👁️ FaceGuard: Real-Time Liveness & Emotion AI
-A sophisticated, real-time security application built with Python and modern AI libraries. FaceGuard verifies user liveness through an interactive challenge-response system and performs continuous emotion analysis.
-
-It's highly recommended to record a short GIF of the app working and place it here. This makes your project look incredibly professional.
-
-🚀 Core Features
-✅ Active Liveness Detection: Employs a secure challenge-response mechanism (e.g., "Smile," "Blink") to prevent spoofing from photos and videos.
-
-✅ Real-time Emotion Analysis: After successful liveness verification, the system provides a continuous, live feed of the user's detected emotion.
-
-✅ Responsive UI: A clean, modern web interface built with Tailwind CSS that provides clear instructions and feedback to the user.
-
-✅ Robust Backend: Powered by a Flask server, capable of handling real-time video stream processing.
-
-
-🛠️ Technology Stack
-Category
-
-Technology
-
-Backend
-
-
-
-AI / ML
-
-
-
-Frontend
-
-
-
-🏁 Getting Started
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
-
-Prerequisites
-This project has a complex setup process due to C++ library compilation. Following these steps in order is crucial for a successful installation.
-
-You will need the following tools installed on your Windows machine:
-
-Python (3.8 - 3.11 recommended)
-
-Git for version control
-
-CMake for building C++ libraries
-
-Visual Studio Build Tools (with the C++ workload)
-
-Note: For a detailed, step-by-step guide on setting up these prerequisites on a completely fresh machine, please see the Detailed Setup Guide below.
-
-🚀 Quick Installation & Launch
-If your prerequisites are already installed, you can launch the application with these commands.
-
-Clone the repository:
-
+Your folder must look like this:
 ```
-git clone [https://github.com/YourUsername/YourRepoName.git](https://github.com/YourUsername/YourRepoName.git)
-cd YourRepoName
-````
-
-Install Python packages:
+Capstone-Stable/
+├── app.py 
+├── index.html
+├── requirements.txt 
+├── readme.md 
+├── .gitignore 
+└── shape_predictor_68_face_landmarks.dat <-- (The file you just moved)
 ```
-pip install -r requirements.txt
-```
-Stuck on dlib? If the pip install fails, use Conda: conda install -c conda-forge dlib
+---
 
-Download the Dlib Model:
+### Part 3: Create the Environment & Install Libraries
 
-Download the facial landmark model from this link.
+1.  **Create a New Conda Environment**
+    * In your Anaconda Prompt (which should still be inside the `Capstone-Stable` folder), run this to create a new, clean environment for the project:
+        ```bash
+        conda create -n faceguard-env python=3.10
+        ```
+    * It will ask you to proceed (`[y]/n?`). Type `y` and press **Enter**.
 
-Unzip it and place the shape_predictor_68_face_landmarks.dat file in the root of the project folder.
+2.  **Activate the Environment**
+    * Now, "enter" that new environment:
+        ```bash
+        conda activate faceguard-env
+        ```
+    * Your prompt's prefix will change from `(base)` to `(faceguard-env)`.
 
-Run the application:
+3.  **Install All Libraries**
+    * This is the most important step. Run this single command. Conda will find all the correct, pre-compiled versions of the libraries, including the complex ones.
+        ```bash
+        conda install -c conda-forge dlib opencv-python deepface flask numpy
+        ```
+    * This will take a few minutes. It will again ask you to proceed (`[y]/n?`). Type `y` and press **Enter**.
 
-python app.py
+---
 
-Open in your browser:
+### Part 4: Run the Application
 
-Navigate to http://127.0.0.1:5000
+1.  **Run the Server**
+    * Make sure you are still in the `Capstone-Stable` folder and your `(faceguard-env)` is active.
+    * Run the Python script:
+        ```bash
+        python app.py
+        ```
 
-🛠️ Detailed Setup Guide (For a Fresh Windows Install)
-If you are starting from scratch, follow these steps carefully.
+2.  **Open in Browser**
+    * The server will start. You will see text ending with:
+        `* Running on http://127.0.0.1:5000`
+    * Open your web browser (like Chrome) and go to that address: `http://127.0.0.1:5000`
 
-<details>
-<summary><strong>Click to expand the full setup guide</strong></summary>
+3.  **Allow Camera**
+    * The site will load and your browser will ask for **permission to use your camera**. You **must click "Allow"**.
 
-Install Python:
+You can now click the "Start Liveness Check" button and test the application.
 
-Download Python (e.g., 3.10.x) from python.org.
+---
 
-CRUCIAL: During installation, you must check the box that says "Add Python to PATH".
+### 🚨 Troubleshooting
 
-Install Git:
+* **Error: `FATAL ERROR: Dlib landmark model not found`**
+    * **Solution:** You did not place the `shape_predictor_68_face_landmarks.dat` file in the correct folder. Make sure it is in the `Capstone-Stable` folder, next to `app.py`.
 
-Download and install Git from git-scm.com.
+* **Error: `'conda' is not recognized as an internal or external command...`**
+    * **Solution:** You are using the standard Windows Command Prompt (`cmd`). You must close it and open the "**Anaconda Prompt**" from your Start Menu.
 
-Install CMake:
 
-Download the "Windows x64 Installer" from cmake.org.
-
-CRUCIAL: During installation, select the option "Add CMake to the system PATH for all users".
-
-Install Visual Studio Build Tools:
-
-Go to the Visual Studio downloads page and find "Tools for Visual Studio".
-
-Download the "Build Tools for Visual Studio".
-
-Run the installer. In the "Workloads" tab, you must select "Desktop development with C++". This provides the necessary C++ compiler.
-
-After the installation is complete, RESTART YOUR COMPUTER. This step is not optional.
-
-Follow the Quick Installation & Launch steps above. After completing these prerequisites, the "Quick Installation" commands will now work successfully.
-
-</details>
-
-🗺️ Project Roadmap
-This project is under active development. Future enhancements include:
-
-[ ] Face Recognition & Database Integration:
-
-[ ] Add a user registration flow.
-
-[ ] Store face embeddings in a database.
-
-[ ] Implement a verification step to grant access only to registered users.
-
-[ ] Add More Liveness Challenges: Implement additional challenges like "Turn Head Left/Right" or "Raise Eyebrows" to increase security.
-
-[ ] UI/UX Enhancements: Refine the user interface for a smoother, more intuitive experience.
-
-Feel free to contribute to this project by submitting a pull request.
